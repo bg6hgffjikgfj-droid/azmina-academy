@@ -1,0 +1,6 @@
+{
+  "name": "أكاديمية الأزمنة",
+  "description": "أكاديمية أزمنة اللغة الإنجليزية – تعلم الأزمنة الـ12 من الصفر حتى الاحتراف مع شروحات عربية مبسطة، أمثلة مترجمة، تدريبات تفاعلية واختبارات وشهادات إنجاز بدون إنترنت.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
