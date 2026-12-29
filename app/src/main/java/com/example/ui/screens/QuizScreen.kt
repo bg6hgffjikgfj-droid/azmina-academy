@@ -90,6 +90,7 @@ import com.example.ui.components.AcademyTopBar
 import com.example.ui.components.ConfettiCelebrationOverlay
 import com.example.ui.components.EnglishSpeakableRow
 import com.example.ui.components.EnglishText
+import com.example.ui.components.ExtraChallengeButton
 import com.example.ui.components.OptionalAdSupportCard
 import com.example.ui.theme.EmeraldPrimary
 import com.example.ui.theme.ErrorRose
@@ -1239,6 +1240,11 @@ private fun QuizResultView(
                 ) {
                     Text("العودة")
                 }
+
+                ExtraChallengeButton(
+                    testTag = "quiz_result_extra_challenge_button",
+                    modifier = Modifier.padding(top = 2.dp)
+                )
             }
         }
 

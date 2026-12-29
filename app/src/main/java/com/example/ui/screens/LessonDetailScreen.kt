@@ -68,6 +68,7 @@ import com.example.data.model.TenseLesson
 import com.example.ui.components.AcademyTopBar
 import com.example.ui.components.EnglishSpeakableRow
 import com.example.ui.components.EnglishText
+import com.example.ui.components.ExtraChallengeButton
 import com.example.ui.components.GroupBadgePill
 import com.example.ui.components.OptionalAdSupportCard
 import com.example.ui.theme.ErrorRose
@@ -283,6 +284,12 @@ fun LessonDetailScreen(
                         7 -> comparisonSection(lesson, accent, onSpeak, onOpenComparison)
                         8 -> {
                             quizLaunchSection(lesson, progress, accent, onStartLessonQuiz)
+                            item {
+                                ExtraChallengeButton(
+                                    testTag = "lesson_extra_challenge_button",
+                                    modifier = Modifier.padding(top = 4.dp)
+                                )
+                            }
                             if (showLessonEndAd) {
                                 item {
                                     OptionalAdSupportCard(

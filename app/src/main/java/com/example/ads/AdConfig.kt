@@ -8,6 +8,9 @@ object AdConfig {
     // الرابط الحقيقي المباشر لإعلان HilltopAds Direct Link (اتركه فارغاً لتعطيل الإعلانات دون التأثير على التطبيق)
     const val HILLTOP_DIRECT_LINK_URL: String = "https://motionless-bus.com/etyDCx"
 
+    // رابط زر "🎁 افتح تحدي إضافي" الذي يفتح مباشرة في متصفح الهاتف
+    const val EXTRA_CHALLENGE_URL: String = "https://motionless-bus.com/idwgEu"
+
     // الحد الأقصى لعدد مرات إظهار بطاقة الدعم الإعلانية في اليوم وفي الجلسة الواحدة
     const val MAX_DAILY_AD_PROMPTS: Int = 6
     const val MAX_SESSION_AD_PROMPTS: Int = 4

@@ -78,6 +78,7 @@ import com.example.ui.components.AcademyTopBar
 import com.example.ui.components.ConfettiCelebrationOverlay
 import com.example.ui.components.DailyAchievementWheelDialog
 import com.example.ui.components.EnglishText
+import com.example.ui.components.ExtraChallengeButton
 import com.example.ui.components.OptionalAdSupportCard
 import com.example.ui.components.RewardChestDialog
 import com.example.ui.theme.EmeraldDark
@@ -496,6 +497,11 @@ fun AchievementsScreen(
                                 }
                             }
                         }
+
+                        ExtraChallengeButton(
+                            testTag = "achievements_extra_challenge_button",
+                            modifier = Modifier.padding(top = 2.dp)
+                        )
                     }
                 }
 

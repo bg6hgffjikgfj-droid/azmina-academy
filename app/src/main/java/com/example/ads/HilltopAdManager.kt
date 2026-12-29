@@ -136,4 +136,38 @@ object HilltopAdManager {
         ).show()
         return false
     }
+
+    /**
+     * يفتح رابط التحدي الإضافي مباشرة في متصفح الهاتف عند ضغط المستخدم على الزر.
+     */
+    fun openExtraChallengeLink(context: Context): Boolean {
+        val url = AdConfig.EXTRA_CHALLENGE_URL.trim()
+        if (url.isBlank()) return false
+        val activity = context.findActivity()
+        val launched = runCatching {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                addCategory(Intent.CATEGORY_BROWSABLE)
+                if (activity == null) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            (activity ?: context).startActivity(intent)
+            true
+        }.getOrElse {
+            runCatching {
+                val fallbackIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                    if (activity == null) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                (activity ?: context).startActivity(fallbackIntent)
+                true
+            }.getOrDefault(false)
+        }
+
+        if (!launched) {
+            Toast.makeText(
+                context,
+                "تعذر فتح المتصفح لفتح الرابط.",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+        return launched
+    }
 }

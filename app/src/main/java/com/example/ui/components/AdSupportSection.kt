@@ -13,8 +13,10 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -26,6 +28,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.OpenInBrowser
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -47,14 +50,53 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.example.R
 import com.example.ads.AdConfig
 import com.example.ads.HilltopAdManager
 import com.example.ui.theme.GoldAccent
+
+/**
+ * زر صغير ومتناسق مع تصميم التطبيق يفتح رابط التحدي الإضافي في متصفح الهاتف عند الضغط عليه.
+ */
+@Composable
+fun ExtraChallengeButton(
+    testTag: String,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val label = stringResource(id = R.string.extra_challenge_button_label)
+
+    Box(
+        modifier = modifier.fillMaxWidth(),
+        contentAlignment = Alignment.Center
+    ) {
+        OutlinedButton(
+            onClick = { HilltopAdManager.openExtraChallengeLink(context) },
+            modifier = Modifier
+                .defaultMinSize(minHeight = 48.dp)
+                .testTag(testTag),
+            shape = RoundedCornerShape(50),
+            border = BorderStroke(1.dp, GoldAccent.copy(alpha = 0.65f)),
+            colors = ButtonDefaults.outlinedButtonColors(
+                containerColor = GoldAccent.copy(alpha = 0.10f),
+                contentColor = MaterialTheme.colorScheme.onSurface
+            ),
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp)
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold
+            )
+        }
+    }
+}
 
 /**
  * بطاقة دعم إعلانية اختيارية ومهذبة قابلة للإغلاق، تظهر فقط في اللحظات الطبيعية المناسبة
